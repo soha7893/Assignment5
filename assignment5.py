@@ -50,50 +50,58 @@ def get_valid_student_number():
         students_num = int(input("How many student do you want to evaluate?  "))
     return students_num
 # start the Program 
-students_number = get_valid_student_number()
-total_grades = 0
-excellent_count = 0
-good_count = 0
-need_improvement_count = 0
-failed_count = 0
-highest_grade = 0
-lowest_grade = 0
-for i in range (1, students_number + 1):
-    print(f"Student {i}")
-    name = input("Enter student name:  ") 
-    attendance = get_valid_score("Enter attendance score: ")
-    homework = get_valid_score("Enter homework score:  ")
-    quiz = get_valid_score("Enter quiz score:  ")
-    participation = get_valid_score("Enter participation score:  ")
-    final_grade = calculate_final_grade(attendance, homework, quiz, participation)
-    status = get_student_status(final_grade,attendance )
-    advice = get_student_advice(attendance, homework, quiz, participation)
-    print_student_report(name, final_grade, status, advice)
-    total_grades += final_grade
-    if status =="Excellent":
-        excellent_count += 1
-    elif status == "Good":
-        good_count += 1
-    elif status == "Needs Improvement":
-        need_improvement_count += 1
-    else:
-        failed_count += 1
-    if final_grade > highest_grade:
-        highest_grade = final_grade
-    if final_grade < lowest_grade or lowest_grade == 0:
-        lowest_grade = final_grade        
-class_averge = total_grades / students_number
-print(50 * "=")
-print("Final Group Summary")
-print(f"Total students: {students_number}")
-print(f"Excellent students: {excellent_count}")
-print(f"Good students: {good_count}")
-print(f"Needs improvement students: {need_improvement_count}")
-print(f"Failed students: {failed_count}")
-print(f"Class averge: {class_averge}")
-print(f"Highest grade: {highest_grade}")
-print(f"Lowest grade: {lowest_grade}")
-print(50 * "=")
+def main ():
+    students_number = get_valid_student_number()
+    total_grades = 0
+    excellent_count = 0
+    good_count = 0
+    need_improvement_count = 0
+    failed_count = 0
+    highest_grade = 0
+    lowest_grade = 0
+    for i in range (1, students_number + 1):
+        print(f"Student {i}")
+        name = input("Enter student name:  ") 
+        attendance = get_valid_score("Enter attendance score: ")
+        homework = get_valid_score("Enter homework score:  ")
+        quiz = get_valid_score("Enter quiz score:  ")
+        participation = get_valid_score("Enter participation score:  ")
+        final_grade =                calculate_final_grade(attendance, homework, quiz, participation)
+        status = get_student_status(final_grade,attendance )
+        advice = get_student_advice(attendance, homework, quiz, participation)
+        print_student_report(name, final_grade, status, advice)
+        total_grades += final_grade
+        if status =="Excellent":
+            excellent_count += 1
+        elif status == "Good":
+            good_count += 1
+        elif status == "Needs Improvement":
+            need_improvement_count += 1
+        else:
+            failed_count += 1
+        if final_grade > highest_grade:
+            highest_grade = final_grade
+        if final_grade < lowest_grade or                               lowest_grade == 0:
+            lowest_grade = final_grade        
+        class_averge = total_grades /                             students_number
+    print(50 * "=")
+    print("Final Group Summary")
+    print(f"Total students: {students_number}")
+    print(f"Excellent students: {excellent_count}")
+    print(f"Good students: {good_count}")
+    print(f"Needs improvement students: {need_improvement_count}")
+    print(f"Failed students: {failed_count}")
+    print(f"Class averge: {class_averge}")
+    print(f"Highest grade: {highest_grade}")
+    print(f"Lowest grade: {lowest_grade}")
+    print(50 * "=")
+# call the main function    
+main() 
 
 
 
+
+
+
+
+        
